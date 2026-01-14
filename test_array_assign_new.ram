@@ -1,0 +1,11 @@
+fn main() {
+    print("Testing array assignment...");
+    let arr = [10, 20, 30];
+    print("Initial: ", arr[0], ", ", arr[1], ", ", arr[2]);
+    
+    arr[1] = 99;
+    print("After assignment: ", arr[0], ", ", arr[1], ", ", arr[2]);
+    
+    // Test bounds check
+    // arr[3] = 100; // Should crash with error
+}

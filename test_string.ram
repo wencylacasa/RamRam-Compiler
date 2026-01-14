@@ -1,0 +1,7 @@
+// Simple string literal test
+fn main() {
+    print("Hello, World!");
+    print("Testing string literals");
+    let x = 42;
+    print("The answer is: ", x);
+}

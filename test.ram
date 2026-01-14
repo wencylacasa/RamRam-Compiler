@@ -1,0 +1,31 @@
+fn main2() {
+    print("main 2 Looping...");
+}
+fn main() {
+    print("Testing JIT Features...");
+    
+    // Test Variables & Math
+    let x = 10;
+    let y = 20;
+    let z = x + y;
+    if z > 25 {
+        print("Math works: 10 + 20 > 25");
+    }
+    
+    // Test Loop
+    let i = 0;
+    while i < 3 {
+        print("Looping...");
+        i = i + 1;
+    }
+    
+    // Test Arrays
+    print("Testing Arrays...");
+    let arr = [100, 200, 300];
+    let val = arr[1]; // Should be 200
+    if val > 150 {
+        print("Array Indexing Works!");
+    }
+    
+    return 0;
+}

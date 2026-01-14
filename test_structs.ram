@@ -1,0 +1,31 @@
+struct Vector3 {
+    x,
+    y,
+    z
+}
+
+impl Vector3 {
+    fn magnitude() {
+        let xx = self.x * self.x;
+        let yy = self.y * self.y;
+        let zz = self.z * self.z;
+        return xx + yy + zz;
+    }
+}
+
+fn main() {
+    print("Testing Structs...");
+    let v = new Vector3;
+    v.x = 10;
+    v.y = 20;
+    v.z = 30;
+    
+    print("Vector created.");
+    print_num(v.x);
+    
+    let mag = v.magnitude();
+    print("Magnitude Squared:");
+    print_num(mag);
+    
+    return 0;
+}

@@ -1,0 +1,30 @@
+fn main() {
+    print("=== Array Test (Main Only) ===");
+    let arr = [10, 20, 30, 40, 50];
+    let size = 5;
+    
+    print("Printing array:");
+    for (let i = 0; i < size; i = i + 1) {
+        print("Element ", i, ": ", arr[i]);
+    }
+    
+    let sum = 0;
+    for (let i = 0; i < size; i = i + 1) {
+        sum = sum + arr[i];
+    }
+    print("Sum: ", sum);
+    
+    print("Modifying index 2 to 99...");
+    arr[2] = 99;
+    
+    print("Printing array again:");
+    for (let i = 0; i < size; i = i + 1) {
+        print("Element ", i, ": ", arr[i]);
+    }
+    
+    let new_sum = 0;
+    for (let i = 0; i < size; i = i + 1) {
+        new_sum = new_sum + arr[i];
+    }
+    print("New Sum: ", new_sum);
+}

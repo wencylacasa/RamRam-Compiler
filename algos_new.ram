@@ -1,0 +1,121 @@
+fn min3(a: i32, b: i32, c: i32) i32 {
+    let min_val = a;
+    if (b < min_val) {
+        min_val = b;
+    }
+    if (c < min_val) {
+        min_val = c;
+    }
+    return min_val;
+}
+
+fn levenshtein(s1: i32, len1: i32, s2: i32, len2: i32) i32 {
+    // Matrix size: (len1 + 1) * (len2 + 1)
+    // We use a fixed large array for the matrix to avoid dynamic allocation complexity
+    // Max string length supported: 20 (21*21 = 441 elements)
+    let matrix = [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    ];
+    
+    let cols = len2 + 1;
+    
+    // Initialize first row
+    for (let i = 0; i < len1 + 1; i = i + 1) {
+        matrix[i * cols + 0] = i;
+    }
+    
+    // Initialize first column
+    for (let j = 0; j < len2 + 1; j = j + 1) {
+        matrix[0 * cols + j] = j;
+    }
+    
+    // Fill matrix
+    for (let i = 1; i < len1 + 1; i = i + 1) {
+        for (let j = 1; j < len2 + 1; j = j + 1) {
+            let cost = 0;
+            
+            // Compare characters: s1[i-1] vs s2[j-1]
+            // Note: In RAMRAM, array access is array[index]
+            // s1 and s2 are pointers to the arrays passed in
+            let char1 = s1[i - 1];
+            let char2 = s2[j - 1];
+            
+            if (char1 != char2) {
+                cost = 1;
+            }
+            
+            let deletion = matrix[(i - 1) * cols + j] + 1;
+            let insertion = matrix[i * cols + (j - 1)] + 1;
+            let substitution = matrix[(i - 1) * cols + (j - 1)] + cost;
+            
+            matrix[i * cols + j] = min3(deletion, insertion, substitution);
+        }
+    }
+    
+    return matrix[len1 * cols + len2];
+}
+
+fn main() {
+    print("=== Levenshtein Distance (Array Based) ===");
+    
+    // Test 1: "kitten" vs "sitting"
+    // k=107, i=105, t=116, t=116, e=101, n=110
+    let s1 = [107, 105, 116, 116, 101, 110];
+    let len1 = 6;
+    
+    // s=115, i=105, t=116, t=116, i=105, n=110, g=103
+    let s2 = [115, 105, 116, 116, 105, 110, 103];
+    let len2 = 7;
+    
+    print("Test 1: 'kitten' vs 'sitting'");
+    let dist1 = levenshtein(s1, len1, s2, len2);
+    print("Distance: ", dist1);
+    print("Expected: 3");
+    print("");
+    
+    // Test 2: "saturday" vs "sunday"
+    // s=115, a=97, t=116, u=117, r=114, d=100, a=97, y=121
+    let s3 = [115, 97, 116, 117, 114, 100, 97, 121];
+    let len3 = 8;
+    
+    // s=115, u=117, n=110, d=100, a=97, y=121
+    let s4 = [115, 117, 110, 100, 97, 121];
+    let len4 = 6;
+    
+    print("Test 2: 'saturday' vs 'sunday'");
+    let dist2 = levenshtein(s3, len3, s4, len4);
+    print("Distance: ", dist2);
+    print("Expected: 3");
+    print("");
+    
+    // Test 3: "hello" vs "hello"
+    let s5 = [104, 101, 108, 108, 111];
+    let len5 = 5;
+    
+    print("Test 3: 'hello' vs 'hello'");
+    let dist3 = levenshtein(s5, len5, s5, len5);
+    print("Distance: ", dist3);
+    print("Expected: 0");
+}

@@ -1,0 +1,7 @@
+fn main() {
+    print("Hello, RAMRAM!");
+    print("This is a basic test.");
+    let x = 10;
+    let y = 20;
+    print("x + y = ", x + y);
+}

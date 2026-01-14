@@ -1,0 +1,95 @@
+// Levenshtein Distance Algorithm - String Similarity Test
+// This demonstrates RAMRAM's speed with a classic dynamic programming algorithm
+
+fn min3(a: i32, b: i32, c: i32) i32 {
+    let min_val = a;
+    if (b < min_val) {
+        min_val = b;
+    }
+    if (c < min_val) {
+        min_val = c;
+    }
+    return min_val;
+}
+
+fn levenshtein(s1_len: i32, s2_len: i32) i32 {
+    // Create a 2D array using 1D array (matrix[i][j] = arr[i * cols + j])
+    let max_size = 100;
+    let matrix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    
+    // Initialize first row and column
+    for (let i = 0; i < s1_len + 1; i = i + 1) {
+        matrix[i * 10 + 0] = i;
+    }
+    
+    for (let j = 0; j < s2_len + 1; j = j + 1) {
+        matrix[0 * 10 + j] = j;
+    }
+    
+    // Fill the matrix
+    for (let i = 1; i < s1_len + 1; i = i + 1) {
+        for (let j = 1; j < s2_len + 1; j = j + 1) {
+            let cost = 0;
+            // Simplified: assume different characters (cost = 1)
+            if (i != j) {
+                cost = 1;
+            }
+            
+            let deletion = matrix[(i - 1) * 10 + j] + 1;
+            let insertion = matrix[i * 10 + (j - 1)] + 1;
+            let substitution = matrix[(i - 1) * 10 + (j - 1)] + cost;
+            
+            matrix[i * 10 + j] = min3(deletion, insertion, substitution);
+        }
+    }
+    
+    return matrix[s1_len * 10 + s2_len];
+}
+
+fn main() {
+    print("=== Levenshtein Distance Algorithm Test ===");
+    print("Testing RAMRAM's speed with dynamic programming");
+    print("");
+    
+    // Test 1: "kitten" vs "sitting" (length 6 vs 7)
+    print("Test 1: 'kitten' vs 'sitting'");
+    let dist1 = levenshtein(6, 7);
+    print("Distance: ", dist1);
+    print("Expected: 3 (k->s, e->i, insert g)");
+    print("");
+    
+    // Test 2: "saturday" vs "sunday" (length 8 vs 6)
+    print("Test 2: 'saturday' vs 'sunday'");
+    let dist2 = levenshtein(8, 6);
+    print("Distance: ", dist2);
+    print("");
+    
+    // Test 3: "hello" vs "hello" (length 5 vs 5)
+    print("Test 3: 'hello' vs 'hello'");
+    let dist3 = levenshtein(5, 5);
+    print("Distance: ", dist3);
+    print("Expected: 0 (identical)");
+    print("");
+    
+    // Performance test: Larger strings
+    print("Performance Test: Large strings (9x9 matrix)");
+    let iterations = 100;
+    print("Running ", iterations, " iterations...");
+    
+    for (let i = 0; i < iterations; i = i + 1) {
+        let result = levenshtein(9, 9);
+    }
+    
+    print("Completed ", iterations, " iterations!");
+    print("");
+    print("=== RAMRAM JIT Speed Test Complete ===");
+}

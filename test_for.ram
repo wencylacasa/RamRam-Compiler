@@ -1,0 +1,29 @@
+fn main() {
+    print("Testing for loops...");
+    
+    // Basic for loop
+    for (let i = 0; i < 5; i = i + 1) {
+        print("i = ", i);
+    }
+    
+    // For loop with array
+    let arr = [10, 20, 30, 40, 50];
+    for (let j = 0; j < 5; j = j + 1) {
+        print("arr[", j, "] = ", arr[j]);
+    }
+    
+    // Nested for loops
+    print("Multiplication table:");
+    for (let x = 1; x < 4; x = x + 1) {
+        for (let y = 1; y < 4; y = y + 1) {
+            print(x, " * ", y, " = ", x * y);
+        }
+    }
+    
+    // For loop with condition
+    let sum = 0;
+    for (let k = 1; k < 11; k = k + 1) {
+        sum = sum + k;
+    }
+    print("Sum of 1 to 10: ", sum);
+}

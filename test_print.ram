@@ -1,0 +1,12 @@
+fn main() {
+    print("Testing multi-argument print...");
+    
+    let x = 42;
+    print("The answer is: ", x);
+    
+    let y = 100;
+    let z = 200;
+    print("Values: ", y, " and ", z);
+    
+    print("Done!");
+}

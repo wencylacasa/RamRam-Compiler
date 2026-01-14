@@ -1,0 +1,11 @@
+fn main() {
+    print("Testing array assignment...");
+    
+    let arr = [10, 20, 30];
+    print("Before: arr[1] = ", arr[1]);
+    
+    arr[1] = 99;
+    print("After: arr[1] = ", arr[1]);
+    
+    print("All values: ", arr[0], ", ", arr[1], ", ", arr[2]);
+}

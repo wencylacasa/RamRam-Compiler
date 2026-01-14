@@ -1,0 +1,9 @@
+fn main() {
+    print("Calling main_2 from main...");
+    main_2();
+    print("Back in main.");
+}
+
+fn main_2() {
+    print("Inside main_2.");
+}

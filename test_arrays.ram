@@ -1,0 +1,19 @@
+fn main() {
+    print("Testing arrays...");
+    
+    // Array literal
+    let arr = [10, 20, 30, 40, 50];
+    
+    // Array indexing
+    print("arr[0] = ", arr[0]);
+    print("arr[2] = ", arr[2]);
+    print("arr[4] = ", arr[4]);
+    
+    // Array with variables
+    let x = 100;
+    let y = 200;
+    let arr2 = [x, y, 300];
+    print("arr2[0] = ", arr2[0]);
+    print("arr2[1] = ", arr2[1]);
+    print("arr2[2] = ", arr2[2]);
+}

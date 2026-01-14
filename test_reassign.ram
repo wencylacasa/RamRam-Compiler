@@ -1,0 +1,14 @@
+fn test_reassignment() {
+    let min_val = 10;
+    print("Initial: ", min_val);
+    
+    min_val = 5;
+    print("After reassignment: ", min_val);
+    
+    min_val = 3;
+    print("After second reassignment: ", min_val);
+}
+
+fn main() {
+    test_reassignment();
+}
